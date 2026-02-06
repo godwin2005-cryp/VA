@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veux-tu être ma Valentine ? ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heart-background {
+            position: absolute;
+            font-size: 300px;
+            color: rgba(255, 105, 180, 0.05);
+            z-index: 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #555;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .form-container {
+            background-color: #fff5f7;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff4d6d;
+            font-weight: 600;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffafcc;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #ff4d6d;
+            box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.2);
+        }
+        
+        .image-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid #ffafcc;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 100px;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            min-width: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        #yes-btn {
+            background: linear-gradient(to right, #ff4d6d, #ff8fa3);
+            color: white;
+            transform-origin: center;
+            transition: transform 0.5s ease;
+            position: relative;
+            z-index: 5;
+        }
+        
+        #no-btn {
+            background-color: #f0f0f0;
+            color: #555;
+            position: absolute;
+            transition: left 0.3s ease, top 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        #no-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .heart-animation {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4d6d;
+            z-index: 2;
+            pointer-events: none;
+            animation: floatUp 2s linear forwards;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.5);
+            }
+        }
+        
+        .message {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #fff5f7;
+            border-radius: 15px;
+            border-left: 5px solid #ff4d6d;
+            font-size: 1.2rem;
+            color: #555;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .personalized-name {
+            color: #ff4d6d;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .form-btn {
+            background: linear-gradient(to right, #4d79ff, #8fa3ff);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .form-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Animation pour le bouton NON qui bouge */
+        @keyframes shake {
+            0%, 100% {transform: translateX(0);}
+            10%, 30%, 50%, 70%, 90% {transform: translateX(-5px);}
+            20%, 40%, 60%, 80% {transform: translateX(5px);}
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+                min-width: 140px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .image-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-background">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <div class="hearts-container" id="hearts-container"></div>
+        
+        <div class="content">
+            <h1>Veux-tu être ma Valentine ? ❤️</h1>
+            
+            <div class="form-container" id="form-container">
+                <p class="subtitle" style="margin-bottom: 20px;">
+                    Pour que cette demande soit vraiment personnelle, peux-tu me dire comment tu t'appelles ?
+                </p>
+                
+                <div class="form-group">
+                    <label for="firstName"><i class="fas fa-user"></i> Ton prénom :</label>
+                    <input type="text" id="firstName" placeholder="Entre ton prénom ici...">
+                </div>
+                
+                <button class="form-btn" id="submit-name">
+                    <i class="fas fa-heart"></i> C'est parti pour la surprise !
+                </button>
+            </div>
+            
+            <div id="question-container" style="display: none;">
+                <p class="subtitle" id="personal-question">
+                    <!-- Texte personnalisé sera inséré ici -->
+                </p>
+                
+                <div class="image-container">
+                    <!-- Remplace cette image par une photo réelle -->
+                    <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Photo romantique" class="profile-pic">
+                </div>
+                
+                <div class="buttons-container" id="buttons-container">
+                    <button id="yes-btn" class="btn">
+                        <i class="fas fa-heart"></i> OUI
+                    </button>
+                    
+                    <button id="no-btn" class="btn">
+                        <i class="fas fa-times"></i> NON
+                    </button>
+                </div>
+            </div>
+            
+            <div class="message" id="success-message">
+                <h3>Youpi ! Tu as dit OUI ! 🎉</h3>
+                <p>Tu viens de faire le meilleur choix de ta vie <span class="personalized-name" id="user-first-name"></span> ! 😉<br>
+                Je suis tellement heureux(se) ! Préparons-nous pour une Saint-Valentin incroyable !</p>
+                <p style="margin-top: 15px; font-weight: bold;">À très bientôt ma Valentine <span class="personalized-name" id="user-full-name"></span> ❤️</p>
+            </div>
+            
+            <footer>
+                Fait avec <i class="fas fa-heart" style="color: #ff4d6d;"></i> pour <span id="footer-name">ma future Valentine</span>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Initialisation des variables
+        let yesBtn = document.getElementById('yes-btn');
+        let noBtn = document.getElementById('no-btn');
+        let successMessage = document.getElementById('success-message');
+        let heartsContainer = document.getElementById('hearts-container');
+        let buttonsContainer = document.getElementById('buttons-container');
+        let formContainer = document.getElementById('form-container');
+        let questionContainer = document.getElementById('question-container');
+        let submitNameBtn = document.getElementById('submit-name');
+        let firstNameInput = document.getElementById('firstName');
+        let userFirstNameSpan = document.getElementById('user-first-name');
+        let userFullNameSpan = document.getElementById('user-full-name');
+        let footerNameSpan = document.getElementById('footer-name');
+        let personalQuestion = document.getElementById('personal-question');
+        
+        let yesSize = 1; // Taille initiale du bouton OUI
+        let userName = ""; // Pour stocker le nom de l'utilisateur
+        let userFirstName = ""; // Pour stocker le prénom de l'utilisateur
+        
+        // Gestionnaire pour le formulaire de nom
+        submitNameBtn.addEventListener('click', function() {
+            userFirstName = firstNameInput.value.trim();
+            
+            // Validation simple
+            if (userFirstName === "") {
+                // Animation de secousse sur le champ vide
+                firstNameInput.style.borderColor = "#ff4d6d";
+                setTimeout(() => {
+                    firstNameInput.style.borderColor = "#ffafcc";
+                }, 1000);
+                return;
+            }
+            
+            // Stocker le nom complet
+            userName = userFirstName;
+            
+            // Mettre à jour les éléments avec le nom
+            userFirstNameSpan.textContent = userFirstName;
+            userFullNameSpan.textContent = userName;
+            footerNameSpan.textContent = userFirstName;
+            
+            // Personnaliser la question
+            const questions = [
+                `Chaque moment avec toi est spécial ${userFirstName}, et j'aimerais que tu sois ma Valentine cette année. Acceptes-tu ?`,
+                `${userFirstName}, depuis que je te connais, tu illumines mes journées. Veux-tu être ma Valentine ?`,
+                `Le plus beau cadeau de cette Saint-Valentin serait de la passer avec toi ${userFirstName}. Acceptes-tu d'être ma Valentine ?`,
+                `Je n'ose imaginer une Saint-Valentin sans toi ${userFirstName}. Veux-tu être ma Valentine et partager cette journée unique avec moi ?`
+            ];
+            
+            const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+            personalQuestion.textContent = randomQuestion;
+            
+            // Cacher le formulaire et afficher la question
+            formContainer.style.display = 'none';
+            questionContainer.style.display = 'block';
+            
+            // Mettre à jour le titre avec le prénom
+            document.querySelector('h1').innerHTML = `${userFirstName}, veux-tu être ma Valentine ? ❤️`;
+            
+            // Positionner le bouton NON
+            updateNoButtonPosition();
+            
+            // Ajouter quelques cœurs pour célébrer
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = window.innerHeight + 50;
+                    createHeart(x, y);
+                }, i * 100);
+            }
+            
+            // Jouer un son doux
+            playWelcomeSound();
+        });
+        
+        // Permettre aussi d'utiliser la touche Entrée dans le champ
+        firstNameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitNameBtn.click();
+            }
+        });
+        
+        // Position initiale du bouton NON
+        let noBtnPosition = { x: 0, y: 0 };
+        
+        // Calculer la position initiale du bouton NON
+        function updateNoButtonPosition() {
+            const buttonsRect = buttonsContainer.getBoundingClientRect();
+            
+            // Position initiale du bouton NON (à droite du bouton OUI)
+            noBtnPosition.x = buttonsRect.width / 2 + 50;
+            noBtnPosition.y = 0;
+            
+            noBtn.style.left = noBtnPosition.x + 'px';
+            noBtn.style.top = noBtnPosition.y + 'px';
+        }
+        
+        // Fonction pour créer des cœurs animés
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.classList.add('heart-animation');
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heartsContainer.appendChild(heart);
+            
+            // Supprimer l'élément après l'animation
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+        
+        // Gestionnaire d'événement pour le bouton OUI
+        yesBtn.addEventListener('click', function() {
+            // Afficher le message de succès avec le nom personnalisé
+            successMessage.style.display = 'block';
+            
+            // Masquer les boutons
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            questionContainer.style.display = 'none';
+            
+            // Créer une pluie de cœurs
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = window.innerHeight + 50;
+                    createHeart(x, y);
+                }, i * 100);
+            }
+            
+            // Jouer un son de succès
+            playSuccessSound();
+        });
+        
+        // Gestionnaire d'événement pour le bouton NON
+        noBtn.addEventListener('click', function() {
+            // Agrandir le bouton OUI
+            yesSize += 0.3;
+            yesBtn.style.transform = `scale(${yesSize})`;
+            
+            // Faire bouger le bouton NON de manière aléatoire
+            moveNoButton();
+            
+            // Animation de secousse sur le bouton NON
+            noBtn.classList.add('shake');
+            setTimeout(() => {
+                noBtn.classList.remove('shake');
+            }, 500);
+            
+            // Créer un cœur à l'emplacement du clic
+            const rect = noBtn.getBoundingClientRect();
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const x = rect.left - containerRect.left + rect.width/2;
+            const y = rect.top - containerRect.top + rect.height/2;
+            createHeart(x, y);
+            
+            // Augmenter la taille de la police du bouton OUI progressivement
+            const currentFontSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentFontSize + 2) + 'px';
+            
+            // Faire apparaître un message temporaire près du bouton NON
+            showTemporaryMessage();
+            
+            // Jouer un son
+            playAlmostSound();
+        });
+        
+        // Fonction pour afficher un message temporaire
+        function showTemporaryMessage() {
+            // Créer un élément de message
+            const message = document.createElement('div');
+            message.innerHTML = `Tu es sûre ${userFirstName} ? 😉`;
+            message.style.position = 'absolute';
+            message.style.backgroundColor = '#fff5f7';
+            message.style.color = '#ff4d6d';
+            message.style.padding = '10px 15px';
+            message.style.borderRadius = '10px';
+            message.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+            message.style.fontWeight = 'bold';
+            message.style.zIndex = '100';
+            message.style.top = (noBtn.offsetTop - 50) + 'px';
+            message.style.left = (noBtn.offsetLeft - 20) + 'px';
+            message.style.maxWidth = '200px';
+            message.style.textAlign = 'center';
+            message.style.animation = 'fadeIn 0.3s';
+            
+            buttonsContainer.appendChild(message);
+            
+            // Supprimer le message après 2 secondes
+            setTimeout(() => {
+                message.style.opacity = '0';
+                message.style.transition = 'opacity 0.5s';
+                setTimeout(() => {
+                    message.remove();
+                }, 500);
+            }, 2000);
+        }
+        
+        // Fonction pour déplacer le bouton NON
+        function moveNoButton() {
+            const buttonsRect = buttonsContainer.getBoundingClientRect();
+            const noBtnRect = noBtn.getBoundingClientRect();
+            
+            // Calculer les limites de déplacement
+            const maxX = buttonsRect.width - noBtnRect.width - 20;
+            const maxY = buttonsRect.height - noBtnRect.height - 20;
+            
+            // Générer une nouvelle position aléatoire
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            // Appliquer la nouvelle position
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+        
+        // Fonction pour jouer un son de bienvenue
+        function playWelcomeSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime); // Mi
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.1); // Sol
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime + 0.2); // Do
+                
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.4);
+            } catch (e) {
+                // Audio désactivé ou non supporté
+            }
+        }
+        
+        // Fonction pour jouer un son de succès
+        function playSuccessSound() {
+            try {
+                // Créer un contexte audio
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // Do
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // Mi
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // Sol
+                oscillator.frequency.setValueAtTime(1046.50, audioContext.currentTime + 0.3); // Do aigu
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                // Audio désactivé ou non supporté
+            }
+        }
+        
+        // Fonction pour jouer un son de "presque"
+        function playAlmostSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {
+                // Audio désactivé ou non supporté
+            }
+        }
+        
+        // Ajouter des cœurs flottants en arrière-plan
+        function createFloatingHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.position = 'absolute';
+                    heart.style.color = 'rgba(255, 105, 180, 0.2)';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.zIndex = '0';
+                    heart.style.pointerEvents = 'none';
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    // Animation flottante
+                    const animationDuration = Math.random() * 10 + 10;
+                    heart.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 0.7 },
+                        { transform: `translateY(-${window.innerHeight + 200}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: animationDuration * 1000,
+                        easing: 'linear'
+                    });
+                    
+                    // Supprimer après l'animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, animationDuration * 1000);
+                }, i * 1000);
+            }
+        }
+        
+        // Lancer l'animation des cœurs flottants
+        createFloatingHearts();
+        setInterval(createFloatingHearts, 20000);
+        
+        // Faire bouger le bouton NON quand la souris s'approche
+        noBtn.addEventListener('mouseenter', function() {
+            // 30% de chance de bouger quand la souris s'approche
+            if (Math.random() < 0.3) {
+                moveNoButton();
+            }
+        });
+    </script>
+</body>
+</html>
